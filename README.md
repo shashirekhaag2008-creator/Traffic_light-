@@ -1,53 +1,40 @@
-module traffic_light (
-    input  wire clk,
-    input  wire rst,
-    output reg  red,
-    output reg  yellow,
-    output reg  green
-);
-    parameter S_RED     = 2'b00;
-    parameter S_GREEN   = 2'b01;
-    parameter S_YELLOW  = 2'b10;
-    parameter S_ALL_RED = 2'b11;
-    parameter RED_TIME    = 50;
-    parameter GREEN_TIME  = 40;
-    parameter YELLOW_TIME = 10;
-    parameter ALLRED_TIME = 5;
-    reg [1:0] current_state, next_state;
-    reg [7:0] count;
-    always @(posedge clk or posedge rst) begin
-        if (rst) begin
-            current_state <= S_RED;
-            count         <= 8'd0;
-        end else begin
-            if (current_state != next_state) begin
-                current_state <= next_state;
-                count         <= 8'd0;
-            end else begin
-                count <= count + 1;
-            end
-        end
-    end
-    always @(*) begin
-        case (current_state)
-            S_RED:     next_state = (count >= RED_TIME    - 1) ? S_GREEN   : S_RED;
-            S_GREEN:   next_state = (count >= GREEN_TIME  - 1) ? S_YELLOW  : S_GREEN;
-            S_YELLOW:  next_state = (count >= YELLOW_TIME - 1) ? S_ALL_RED : S_YELLOW;
-            S_ALL_RED: next_state = (count >= ALLRED_TIME - 1) ? S_RED     : S_ALL_RED;
-            default:   next_state = S_RED;
-        endcase
-    end
-    always @(*) begin
-        red    = 1'b0;
-        yellow = 1'b0;
-        green  = 1'b0;
-        case (current_state)
-            S_RED:     red    = 1'b1;
-            S_GREEN:   green  = 1'b1;
-            S_YELLOW:  yellow = 1'b1;
-            S_ALL_RED: red    = 1'b1;
-            default:   red    = 1'b1;
-        endcase
-    end
+# Traffic Light Controller using Verilog
 
-endmodule
+## Overview
+This project implements a Traffic Light Controller using Verilog HDL. The controller simulates the operation of a three-light traffic signal with Red, Yellow, and Green states using a finite state machine (FSM).
+
+## Features
+- Finite State Machine (FSM) based design
+- Red, Yellow, and Green light control
+- Configurable timing for each light
+- Synchronous reset
+- Easy to simulate using ModelSim or Quartus Prime
+
+## State Sequence
+RED → GREEN → YELLOW → ALL RED → RED
+
+## Files
+- traffic_light.v : Verilog source code
+- traffic_light_tb.v : Testbench for simulation
+- README.md : Project documentation
+
+## Software Used
+- Intel Quartus Prime 20.1
+- ModelSim Intel FPGA Edition
+
+## Inputs
+ clk - System Clock 
+ rst - Active High Reset 
+
+## Outputs
+ red - Red Light 
+ yellow - Yellow Light 
+ green - Green Light 
+
+## Simulation
+Compile the design and testbench in ModelSim and run the simulation to observe the traffic light sequence.
+
+## Applications
+- FPGA Learning
+- Traffic Signal Automation
+- FSM Design Practice
